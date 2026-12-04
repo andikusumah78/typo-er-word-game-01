@@ -1,0 +1,198 @@
+/* Typo ER — a word emergency room. Flat colours, big type, no images. */
+:root {
+  --ink: #1d2b2a;
+  --paper: #fdf6e9;
+  --card: #ffffff;
+  --teal: #0f766e;
+  --teal-dark: #0b5a54;
+  --red: #dc2626;
+  --red-soft: #fee2e2;
+  --green: #15803d;
+  --green-soft: #dcfce7;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --line: #d8cfb8;
+  --muted: #5f6f6d;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: #0c3f3a;
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+}
+#app {
+  width: min(880px, 100%);
+  min-height: 100vh;
+  background: var(--paper);
+  padding: 18px 26px 28px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+}
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ---------- header bar ---------- */
+header { text-align: center; margin-bottom: 8px; }
+h1 { margin: 2px 0 0; font-size: 44px; letter-spacing: 1px; color: var(--teal-dark); }
+h1 .cross { color: var(--red); }
+.tagline { margin: 0; color: var(--muted); font-size: 16px; font-style: italic; }
+.rule { border: 0; border-top: 3px solid var(--teal); margin: 12px 0 16px; }
+
+/* ---------- start screen ---------- */
+.howto {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin: 0 auto 18px;
+  max-width: 640px;
+  text-align: left;
+}
+.howto h2 { margin: 0 0 6px; font-size: 20px; color: var(--teal-dark); }
+.howto p { margin: 6px 0; font-size: 16px; line-height: 1.45; }
+.howto ul { margin: 6px 0 4px; padding-left: 22px; font-size: 16px; line-height: 1.6; }
+.howto li b { color: var(--teal-dark); }
+.twist {
+  background: var(--amber-soft);
+  border-left: 6px solid var(--amber);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 12px auto 18px;
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.twist b { color: var(--amber); }
+.bigbtn {
+  display: block;
+  margin: 6px auto;
+  padding: 14px 44px;
+  font-size: 22px;
+  font-weight: bold;
+  font-family: inherit;
+  color: #fff;
+  background: var(--teal);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--teal-dark);
+}
+.bigbtn:hover { background: var(--teal-dark); }
+.bigbtn:active { transform: translateY(3px); box-shadow: none; }
+.hint { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+
+/* ---------- HUD ---------- */
+.hud {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  margin-bottom: 12px;
+}
+.hud .stat {
+  flex: 1;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 10px;
+  text-align: center;
+}
+.hud .stat .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.hud .stat .value { font-size: 24px; font-weight: bold; color: var(--teal-dark); }
+.hud .stat .value.low { color: var(--red); }
+.timerbar {
+  height: 14px;
+  background: #e7dfc8;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.timerbar .fill { height: 100%; background: var(--teal); width: 100%; }
+.timerbar .fill.low { background: var(--red); }
+.dots { text-align: center; margin-bottom: 10px; letter-spacing: 4px; font-size: 18px; color: var(--muted); }
+.dots .done { color: var(--green); }
+.dots .current { color: var(--amber); }
+
+/* ---------- round ---------- */
+.round-label { text-align: center; font-size: 15px; color: var(--muted); margin: 0 0 4px; }
+.clue {
+  text-align: center;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px dashed var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 0 auto 18px;
+  max-width: 620px;
+}
+.clue .clue-tag { display: block; font-size: 12px; font-style: normal; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin-bottom: 2px; }
+.tiles { display: flex; justify-content: center; gap: 8px; margin: 0 0 10px; flex-wrap: wrap; }
+.tile {
+  width: 62px; height: 72px;
+  font-size: 40px; font-weight: bold;
+  font-family: inherit;
+  background: var(--card);
+  border: 3px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0;
+}
+.tile:hover { border-color: var(--teal); }
+.tile.selected { border-color: var(--amber); background: var(--amber-soft); transform: translateY(-4px); }
+.tile.fixed { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+.tile.wrong-pick { border-color: var(--red); background: var(--red-soft); animation: shake 0.3s; }
+.tile.missed { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.pick-hint { text-align: center; color: var(--muted); font-size: 15px; margin: 0 0 12px; }
+.feedback {
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  min-height: 30px;
+  margin: 0 0 10px;
+}
+.feedback.good { color: var(--green); }
+.feedback.bad { color: var(--red); }
+.feedback.info { color: var(--teal-dark); }
+.letterpad { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 640px; margin: 0 auto; }
+.letterpad button {
+  width: 40px; height: 40px;
+  font-size: 18px; font-weight: bold;
+  font-family: inherit;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.letterpad button:hover { border-color: var(--teal); background: #e6f4f2; }
+.letterpad button:disabled { opacity: 0.4; cursor: default; }
+
+/* ---------- end screen ---------- */
+.endcard {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 24px;
+  max-width: 560px;
+  margin: 0 auto 18px;
+  text-align: center;
+}
+.endcard h2 { margin: 0 0 10px; font-size: 30px; color: var(--teal-dark); }
+.endcard .bigscore { font-size: 58px; font-weight: bold; color: var(--teal-dark); line-height: 1; }
+.endcard .bigscore-label { color: var(--muted); font-size: 14px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
+.endstats { display: flex; gap: 10px; margin-top: 14px; }
+.endstats .stat { flex: 1; background: var(--paper); border: 2px solid var(--line); border-radius: 10px; padding: 8px 6px; }
+.endstats .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.endstats .value { font-size: 26px; font-weight: bold; color: var(--teal-dark); }
+.verdict { font-size: 18px; margin: 12px 0 0; color: var(--ink); }
+#selftest-results { display: none; white-space: pre-wrap; font-size: 12px; }

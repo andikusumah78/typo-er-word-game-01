@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typo ER — fix the word before time runs out</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Typo ER <span class="cross">✚</span></h1>
+    <p class="tagline">The word emergency room — one letter is sick. Cure it.</p>
+  </header>
+  <hr class="rule">
+
+  <!-- Start / how-to-play screen -->
+  <section id="screen-start" class="screen active">
+    <div class="howto">
+      <h2>How to play</h2>
+      <p>Every patient is a common English word that arrived with <b>exactly one letter wrong</b> — BRIDFE instead of BRIDGE, for example. Read the clue, spot the sick letter, and type the healthy one.</p>
+      <ul>
+        <li><b>Click a letter</b> to select it, or move with the <b>← → arrow keys</b>.</li>
+        <li><b>Type a letter</b> on your keyboard, or tap a key on the letter pad below the word.</li>
+        <li>A right fix scores <b>100 points + a time bonus</b>, stretched by your streak.</li>
+        <li>A wrong pick costs <b>3 seconds</b>. Each round gives you <b>20 seconds</b>.</li>
+        <li><b>10 rounds</b> per game. Fix as many words as you can.</li>
+      </ul>
+    </div>
+    <div class="twist">
+      <b>What makes it unusual:</b> you never type the whole word — you diagnose it. The clue tells you what the word <i>means</i>, the misspelling tells you where it <i>hurts</i>, and the cure is a single letter. Fast eyes beat fast fingers.
+    </div>
+    <button id="btn-start" class="bigbtn" type="button">▶ Start your shift</button>
+    <p class="hint">Keyboard: Enter to start · ← → to pick a letter · A–Z to fix it</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen">
+    <div class="hud">
+      <div class="stat"><div class="label">Score</div><div class="value" id="stat-score">0</div></div>
+      <div class="stat"><div class="label">Round</div><div class="value" id="stat-round">1 / 10</div></div>
+      <div class="stat"><div class="label">Time</div><div class="value" id="stat-time">20s</div></div>
+      <div class="stat"><div class="label">Streak</div><div class="value" id="stat-streak">0</div></div>
+      <div class="stat"><div class="label">Fixed</div><div class="value" id="stat-fixed">0</div></div>
+    </div>
+    <div class="timerbar"><div class="fill" id="timer-fill"></div></div>
+    <div class="dots" id="round-dots" aria-hidden="true"></div>
+    <p class="round-label" id="round-label">Round 1 of 10 — fix the patient!</p>
+    <div class="clue"><span class="clue-tag">Clue — what the real word means</span><span id="clue-text"></span></div>
+    <div class="tiles" id="tiles"></div>
+    <p class="pick-hint">Click the sick letter, then type the healthy one — or use ← → and A–Z.</p>
+    <p class="feedback info" id="feedback"></p>
+    <div class="letterpad" id="letterpad"></div>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="screen">
+    <div class="endcard">
+      <h2>Shift over!</h2>
+      <div class="bigscore" id="final-score">0</div>
+      <div class="bigscore-label">Final score</div>
+      <div class="endstats">
+        <div class="stat"><div class="label">Words fixed</div><div class="value" id="final-fixed">0 / 10</div></div>
+        <div class="stat"><div class="label">Best streak</div><div class="value" id="final-streak">0</div></div>
+        <div class="stat"><div class="label">Accuracy</div><div class="value" id="final-accuracy">0%</div></div>
+      </div>
+      <p class="verdict" id="end-verdict"></p>
+    </div>
+    <button id="btn-again" class="bigbtn" type="button">↻ Play again</button>
+    <p class="hint">Press Enter to play again</p>
+  </section>
+
+  <pre id="selftest-results"></pre>
+</div>
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>
