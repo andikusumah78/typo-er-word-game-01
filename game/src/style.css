@@ -119,7 +119,7 @@ h1 .cross { color: var(--red); }
 .round-label { text-align: center; font-size: 15px; color: var(--muted); margin: 0 0 4px; }
 .clue {
   text-align: center;
-  font-size: 20px;
+  font-size: 22px;
   font-style: italic;
   color: var(--ink);
   background: var(--card);
@@ -132,8 +132,8 @@ h1 .cross { color: var(--red); }
 .clue .clue-tag { display: block; font-size: 12px; font-style: normal; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin-bottom: 2px; }
 .tiles { display: flex; justify-content: center; gap: 8px; margin: 0 0 10px; flex-wrap: wrap; }
 .tile {
-  width: 62px; height: 72px;
-  font-size: 40px; font-weight: bold;
+  width: 70px; height: 80px;
+  font-size: 44px; font-weight: bold;
   font-family: inherit;
   background: var(--card);
   border: 3px solid var(--line);
@@ -165,8 +165,8 @@ h1 .cross { color: var(--red); }
 .feedback.info { color: var(--teal-dark); }
 .letterpad { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 640px; margin: 0 auto; }
 .letterpad button {
-  width: 40px; height: 40px;
-  font-size: 18px; font-weight: bold;
+  width: 46px; height: 46px;
+  font-size: 20px; font-weight: bold;
   font-family: inherit;
   background: var(--card);
   border: 2px solid var(--line);
